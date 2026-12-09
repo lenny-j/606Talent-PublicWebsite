@@ -74,7 +74,7 @@
     transform:translateX(100%);transition:transform .25s;z-index:30;padding:26px;overflow:auto}
   .drawer.open{transform:none}
   .drawer h2{margin:0 0 8px;font-size:26px}
-  .drawer p{line-height:1.55}
+  .drawer p{line-height:1.55;margin:0 0 .7em}
   .drawer h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:22px 0 8px}
   .drawer ul{padding-left:18px;margin:0}
   .drawer li{margin:6px 0}
@@ -134,78 +134,67 @@
      left:    optional list of option boxes to the left
      right:   optional list of option boxes to the right
    Each node: { id, label, tag, desc, links:[{title,url}] }
+     desc: plain text; a blank line (type \n\n inside the string) starts a new paragraph in the drawer
      tag: "recommended" | "alternative" | "anytime" (optional, shows a dot)
      id must be unique.
    ===================================================================== */
 const ROADMAP = {
   title: "606 Talent Roadmap",
-  subtitle: "A personal operating system for steering your career: find direction, build AI skills, measure progress, and grow your network.",
+  subtitle: "A personal operating system for steering your career: four modules, each producing a concrete artifact — target role, AI skills, money math, and a working network.",
   sections: [
     {
-      main:  { id:"start", label:"Start Here: 606 Talent", desc:"The 606 Talent roadmap is a loop, not a ladder. Work through the four domains in order the first time, then revisit them quarterly.",
-               links:[{title:"Add your intro resource", url:"https://example.com"}] },
+      main:  { id:"start", label:"Start Here: 606 Talent", desc:"Start here if the ground under IT feels like it is moving — AI in every roadmap, tools shipping faster than job titles. This roadmap is built for sysadmins, support engineers, ops, and IT generalists who feel that pressure and want more than a plan-shaped feeling. The premise: you may not need a new career — you need a specific, credible, funded target, and four artifacts that make it real.\n\nThis is a loop, not a ladder. Work M1 → M4 in order on the first pass; each module produces one concrete artifact, and each artifact feeds the next. Your Role Map (M1) sets the syllabus for your study plan (M2) and the stakes for your money math (M3); the artifacts you build in M1–M3 become the substance of your outreach (M4). After the first pass, revisit quarterly.\n\nClick any box for details, and mark nodes done as you finish their artifact — the progress bar is your deployment pipeline." },
       left:  [],
       right: []
     },
 
-    /* ---------- 1. ROLE COMPASS ---------- */
+    /* ---------- M1. ROLE COMPASS ---------- */
     {
-      main:  { id:"compass", label:"1. Role Compass", desc:"Get clear on where you are, where you want to go, and which roles fit. Output: a one-page target role statement." },
+      main:  { id:"m1", label:"M1 · Role Compass", desc:"Before you learn anything, spend anything, or message anyone — get your bearing. M1 answers the question every other module depends on: what role are you actually steering toward? Not 'AI-adjacent somewhere' — a real title, on a real org chart, that exists in the market and is plausibly reachable from where you stand.\n\nThe module walks four steps: an honest skills inventory (asset-tag everything you can currently do; 20 items is plenty), a scan of the role landscape for operations people in the AI era, a scoring pass against the two or three closest roles, and the honest gap audit. No optimism padding — infra people smell fake, including in their own plans.\n\nProduces: the one-page Role Map — your target role plus a ranked gap list. It is the input for M2, M3, and M4. Time investment: one focused evening, two to three hours." },
       left:  [
-        { id:"rc-values",  label:"Values & Strengths", tag:"recommended", desc:"List what energizes you, what drains you, and what you are consistently good at." },
-        { id:"rc-market",  label:"Market Scan", tag:"recommended", desc:"Review 20+ job postings in your target space. Note recurring skills, titles, and pay ranges." }
+        { id:"m1-role",   label:"Target Role", tag:"recommended", desc:"One named title, written down and defended. The module walks the role landscape for operations people in the AI era — the titles that actually appear in postings, roughly ordered by how far they are from your current skills — and has you score yourself against the closest few. The output is one line your whole roadmap hangs on: the role, and the criteria behind the pick (skills, market, fit). 'Realistic' is the operative word — close enough that your inventory gets you most of the way there, specific enough that a recruiter could match you to a real posting." }
       ],
       right: [
-        { id:"rc-gap",     label:"Skill Gap Analysis", tag:"recommended", desc:"Compare your current skills against the target role. Rank gaps by impact and effort." },
-        { id:"rc-paths",   label:"Role Options (A / B / C)", tag:"alternative", desc:"Define a primary path and two alternates so you can pivot without starting over." },
-        { id:"rc-review",  label:"Quarterly Review", tag:"anytime", desc:"Re-check direction every quarter. Adjust targets as the market and your interests change." }
+        { id:"m1-gaps",   label:"Gap List", tag:"recommended", desc:"The honest differential between current state and target state. For each skill the target role expects, mark it green (can do), amber (can do with a runbook in front of you), or red (would need real training) — then rank the reds and ambers by impact on landing the role and effort to close. The ranking is what makes this usable: the top deltas become the syllabus your M2 study plan is built from. Keep the audit honest — the point of an audit is finding where it hurts, not proving the system is healthy. Target role plus this list is your one-page Role Map." }
       ]
     },
 
-    /* ---------- 2. AI LEARNING ---------- */
+    /* ---------- M2. AI LEARNING ENGINE ---------- */
     {
-      main:  { id:"ai", label:"2. AI Learning", desc:"Build practical AI fluency that makes you faster in your current role and credible in your next one." },
+      main:  { id:"m2", label:"M2 · AI Learning Engine", desc:"By the end of M1 you have a target role and a gap list. M2 turns that gap list into a study program that mostly runs itself. The core idea: most people who 'learn AI' learn vibes; a few learn a curriculum. Yours is built backwards from your Role Map — every week of the twelve targets something your target role actually demands, and every week ends with an artifact, a small real deliverable that proves the skill.\n\nYou will also set up a personal AI tutor: one persistent assistant that holds your role, your gaps, and your plan in its context — it plans your weeks, quizzes you, reviews your artifacts, and reschedules when life happens. Along the way you accumulate a prompt library, so lesson one's friction is never repeated.\n\nProduces: a 12-week study plan sized for evenings, and a prompt library that turns studying into a system." },
       left:  [
-        { id:"ai-fund",    label:"AI Fundamentals", tag:"recommended", desc:"How LLMs work, what they are good and bad at, and common failure modes." },
-        { id:"ai-prompt",  label:"Prompting & Workflows", tag:"recommended", desc:"Write reliable prompts, chain steps together, and build repeatable workflows for your daily tasks." }
+        { id:"m2-plan",    label:"12-Week Study Plan", tag:"recommended", desc:"A week-by-week curriculum built backwards from your Gap List, not forwards from a rabbit hole. Each week has one focus drawn from the gap list, one study block sized for evenings, and one artifact — a small, real deliverable that proves the skill: a working prompt workflow, a tiny retrieval demo, an automation that saves someone on your team an hour. Twelve weeks of shipping compounds into a portfolio; twelve weeks of watching content compounds into a watch history. Your tutor generates the plan, quizzes you on the week's material, reviews the artifact, and adjusts the schedule when weeks go sideways — which they will." }
       ],
       right: [
-        { id:"ai-tools",   label:"Tools for Your Role", tag:"alternative", desc:"Pick two or three tools that fit your function and learn them deeply instead of sampling everything." },
-        { id:"ai-build",   label:"Build a Project", tag:"recommended", desc:"Ship one small project that proves the skill. A portfolio item beats a certificate." },
-        { id:"ai-ethics",  label:"Risk & Governance", tag:"anytime", desc:"Data privacy, accuracy checks, and your organization's AI policies." }
+        { id:"m2-prompts", label:"Prompt Library", tag:"recommended", desc:"Your reusable prompt collection — the runbooks of your AI workflow. Study planning, quizzing, artifact review, resume tailoring, interview prep, drafting outreach: every prompt you use more than once goes in here, organized and labeled instead of lost in scrollback. The module ships starter prompts (plan-this-week, quiz-me, review-this-artifact, tailor-this-resume-to-this-posting) and you grow the library as you go. By week twelve it is a personal asset that works across every tool — the difference between using AI and deploying it." }
       ]
     },
 
-    /* ---------- 3. METRICS & MATH ---------- */
+    /* ---------- M3. MONEY MATH ---------- */
     {
-      main:  { id:"metrics", label:"3. Metrics & Math", desc:"Quantify your career. If you can measure it, you can improve it and explain your impact." },
+      main:  { id:"m3", label:"M3 · Money Math", desc:"Most career advice pretends money does not exist. M3 is the fix. A career pivot is a budget with feelings attached, and every option in it — the pay cut, the certification, the lab setup, the eventual offer — has a number. This module puts the numbers on the table before anyone's feelings get involved.\n\nTwo artifacts. First, the Runway Calculator: a real spreadsheet with real formulas that tells you how long your finances stand up under different transition scenarios. Second, the negotiation worksheet, so that when an offer lands you already know your numbers, your script, and your walk-away point.\n\nRunway buys calm, and calm is what you negotiate from. Do this module before you need it, not during." },
       left:  [
-        { id:"mm-stats",   label:"Statistics Basics", tag:"recommended", desc:"Averages, variance, distributions, and sampling. Enough to read data critically." },
-        { id:"mm-fin",     label:"Compensation & Finance", tag:"anytime", desc:"Total comp, equity, taxes, and the value of time versus money in offers." }
+        { id:"m3-runway", label:"Runway Calculator", tag:"recommended", desc:"A spreadsheet that answers one blunt question: how many months can you sustain a transition — lower pay, a learning period, a gap between jobs — before it hurts? Enter income, fixed costs, debt, and the buffer you want to keep; the built-in formulas do the rest. Then run the scenarios like a change preview: quit-now, ramp-over-six-months, side-hustle-first. The output is not comfort — it is a decision boundary written in months, the number that tells you which career moves are safe to deploy and which need a longer change window. Update it in minutes whenever your money situation changes." }
       ],
       right: [
-        { id:"mm-kpi",     label:"Personal KPIs", tag:"recommended", desc:"Choose 5 to 7 leading and lagging indicators for your career (skills shipped, conversations held, applications sent)." },
-        { id:"mm-impact",  label:"Impact Quantification", tag:"recommended", desc:"Turn your work into numbers: time saved, revenue influenced, errors reduced." },
-        { id:"mm-track",   label:"Tracking System", tag:"alternative", desc:"A spreadsheet or dashboard you update weekly. Keep it simple enough that you will actually use it." }
+        { id:"m3-negotiate", label:"Negotiation Worksheet", tag:"recommended", desc:"The worksheet you fill out before the offer call, not during it. Your current compensation in full — base, bonus, benefits, the whole stack. The market range for your target role, so you know whether a number is an insult or a gift. Your floor and your ask, decided while you are calm. Plus the one-liners for the moments people fumble: 'what are your salary expectations?', 'we need you to start right away', 'that is above our band'. Negotiation is a rehearsed conversation, and this is the rehearsal. It pairs with the Runway Calculator — knowing your runway is what makes a walk-away point walk-away-able." }
       ]
     },
 
-    /* ---------- 4. NETWORK ENGINE ---------- */
+    /* ---------- M4. NETWORK ENGINE ---------- */
     {
-      main:  { id:"network", label:"4. Network Engine", desc:"Build relationships that create opportunity. Treat networking as a system with inputs, cadence, and outputs." },
+      main:  { id:"m4", label:"M4 · Network Engine", desc:"The module where the plan meets other people. Most IT folks' networking is reactive — you remember people exist when you need them, which is exactly too late. M4 treats networking like any other system in your stack: inputs, cadence, outputs.\n\nThree artifacts. The warm-contact map: the people who already know you, tiered, with last-contact dates. The outreach templates: short, specific messages that get replies because they lead with context and value instead of a favor. The pipeline tracker: every conversation gets a next step, so nothing quietly goes cold.\n\nThe compounding part: the artifacts you built in M1–M3 are what make your outreach natural. 'Here is the Role Map I just worked through — am I right that this team needs this?' beats a cold 'any openings?' every single time." },
       left:  [
-        { id:"ne-map",     label:"Relationship Map", tag:"recommended", desc:"List key people by tier: mentors, peers, sponsors, and future hires. Note the last contact date." },
-        { id:"ne-brand",   label:"Personal Brand", tag:"alternative", desc:"Profile, portfolio, and a short story about what you do and why it matters." }
+        { id:"m4-contacts", label:"Warm-Contact Map", tag:"recommended", desc:"Your people, mapped like a topology diagram: who do you already know, how strong is each link, and when did it last carry traffic? Tier one is strong ties — mentors, former teammates, people who would pick up the phone this week. Tier two is warm ties — colleagues from old projects, recruiters met in passing, people from that conference that one time. For each contact, one line on who they are and a last-contact date. The map's job is to make 'I should reach out to...' a lookup instead of a memory test — and to show you which links are silently going dark." },
+        { id:"m4-templates", label:"Outreach Templates", tag:"recommended", desc:"Ready-to-fill templates for the messages most people stall on: the reconnection after six months of silence, the informational chat request, the referral ask, the follow-up that does not nag. Each is short, specific, and leads with context or value rather than a favor — the difference between a reply and a read receipt. You get fill-in placeholders and a cadence that will not torch your conscience: a handful of messages a week, batched, not fifty in one guilty evening. The templates exist so writing is not the hard part — sending is, and this removes the excuse." }
       ],
       right: [
-        { id:"ne-outreach",label:"Outreach Playbook", tag:"recommended", desc:"Templates and a weekly cadence for reaching out, following up, and giving value first." },
-        { id:"ne-events",  label:"Communities & Events", tag:"anytime", desc:"Pick two communities to show up in consistently rather than many sporadically." },
-        { id:"ne-crm",     label:"Networking CRM", tag:"anytime", desc:"Track conversations and next steps so no relationship goes cold." }
+        { id:"m4-pipeline",  label:"Pipeline Tracker", tag:"recommended", desc:"The tracker for the whole loop: every warm contact, every conversation, and the next step for each — reached out, suggested, introduced, applied, interviewing, offer, closed. One spreadsheet, one row per contact, and one column that matters most: next step. An outreach system without a next-step column collects contacts; with one, it collects opportunity. Ten minutes a week alongside your study plan is all it needs. This is the monitoring that keeps your opportunity pipeline from silently flatlining." }
       ]
     },
 
     {
-      main:  { id:"loop", label:"Review & Repeat", desc:"Run the loop again each quarter: compass, learning, metrics, network. Update your scores and set the next goals." },
+      main:  { id:"loop", label:"Review & Repeat", desc:"The roadmap is a loop, not a ladder, and this is the closing bracket. Once a quarter, run the cycle again in miniature: re-score yourself against your Role Map (M1), steer the study plan toward whatever the next gap now is (M2), refresh the Runway Calculator with whatever money changed (M3), and sweep the contact map — who went cold, who is due (M4).\n\nRoles shift, tools ship, and a quarter-old plan is vintage. The artifacts you built on the first pass make each review a small update instead of a restart — you are diffing current state against the last one. Set the quarter's goals here, then mark this done until next time." },
       left:  [],
       right: []
     }
@@ -268,7 +257,7 @@ function openDrawer(id){
   $("drawer").innerHTML = `
     <button class="btn ghost close" id="closeBtn">Close</button>
     <h2>${n.label}</h2>
-    <p>${n.desc || "No description yet."}</p>
+    ${(n.desc || "No description yet.").split("\n\n").map(p => `<p>${p}</p>`).join("")}
     ${links ? `<h3>Resources</h3><ul>${links}</ul>` : ""}
     <div class="actions">
       <button class="btn" id="toggleDone">${done.has(id) ? "Mark as not done" : "Mark as done"}</button>
