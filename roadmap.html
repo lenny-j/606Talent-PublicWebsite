@@ -204,7 +204,8 @@ const ROADMAP = {
 /* =====================================================================
    2. Rendering and behaviour (you can leave this alone to start)
    ===================================================================== */
-const done = new Set();   // in memory. See note at bottom to persist progress.
+const done = new Set();   // persisted to localStorage; see note at bottom
+try { JSON.parse(localStorage.getItem("606-roadmap-done") || "[]").forEach(x => done.add(x)); } catch (e) {}
 const byId = {};
 const $ = id => document.getElementById(id);
 
@@ -244,11 +245,13 @@ function render(){
 }
 
 function refresh(){
+  done.forEach(id => { if (!byId[id]) done.delete(id); }); // drop stale ids from older content versions
   document.querySelectorAll(".node").forEach(el => el.classList.toggle("done", done.has(el.dataset.id)));
   const total = Object.keys(byId).length;
   const pct = total ? Math.round(done.size / total * 100) : 0;
   $("progressFill").style.width = pct + "%";
   $("progressText").textContent = `${done.size} of ${total} done (${pct}%)`;
+  try { localStorage.setItem("606-roadmap-done", JSON.stringify([...done])); } catch (e) {}
 }
 
 function openDrawer(id){
@@ -279,11 +282,10 @@ $("reset").onclick = () => { done.clear(); refresh(); };
 
 render();
 
-/* NOTE: progress is held in memory, so it resets on reload.
-   When you host this yourself, persist it with localStorage:
-     - after each change:  localStorage.setItem("done", JSON.stringify([...done]))
-     - at startup:         JSON.parse(localStorage.getItem("done")||"[]").forEach(x=>done.add(x))
-*/
+/* Progress persists in localStorage under "606-roadmap-done". Stale ids from
+   older content versions are dropped on the first refresh. All storage calls
+   are wrapped in try/catch: in a private window or with storage blocked, the
+   roadmap still works — progress just resets on reload. */
 </script>
 </body>
 </html>
